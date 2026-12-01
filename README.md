@@ -2,7 +2,7 @@
 
 两样东西，分开看：
 
-- **`playbooks/`** — 5 份操作手册。每份是一个完整任务链，从起点到交付，命令可直接复制，每步有判定标准，出错有分支。**照着一份做完就是一次真实测试。**
+- **`playbooks/`** — 8 份操作手册。每份是一个完整任务链，从起点到交付，命令可直接复制，每步有判定标准，出错有分支。**照着一份做完就是一次真实测试。**
 - **`skills/`** — 79 份参考手册。查某个技术点时翻，不是流程。
 
 ## 怎么用
@@ -11,15 +11,18 @@
 清单里有带参数的 URL → 按参数类型分派给 sqli / xss / ssrf playbook。
 拿到 shell → `playbooks/windows-privesc-playbook`。
 
-## Playbooks（5）
+## Playbooks（8）
 
 | 手册 | 什么时候用 | 做完得到什么 |
 |---|---|---|
 | [recon-playbook](playbooks/recon-playbook/SKILL.md) | 只有域名，什么都不知道 | 一份带证据和下一步动作的攻击面清单 |
+| [api-testing-playbook](playbooks/api-testing-playbook/SKILL.md) | 前后端分离 / 小程序 / 开放 API | 越权矩阵 + 业务逻辑缺陷表 |
 | [sqli-playbook](playbooks/sqli-playbook/SKILL.md) | 参数进数据库 | 确认注入 → 拿数据 → 提权/RCE，含报告模板 |
 | [xss-playbook](playbooks/xss-playbook/SKILL.md) | 输入回显到页面 | 按上下文选 payload，从弹窗做到接管账号 |
 | [ssrf-playbook](playbooks/ssrf-playbook/SKILL.md) | 服务端帮发请求 | 云元数据 / 打穿内网 Redis、Docker、K8s |
-| [windows-privesc-playbook](playbooks/windows-privesc-playbook/SKILL.md) | 有普通 shell | 按清单排查到 SYSTEM，12 类提权点逐个过 |
+| [file-upload-playbook](playbooks/file-upload-playbook/SKILL.md) | 任何接收文件的功能 | 绕过检测拿到 webshell，或证明可执行 |
+| [windows-privesc-playbook](playbooks/windows-privesc-playbook/SKILL.md) | 有 Windows 普通 shell | 按清单排查到 SYSTEM，12 类提权点逐个过 |
+| [linux-privesc-playbook](playbooks/linux-privesc-playbook/SKILL.md) | 有 Linux 普通 shell | sudo/SUID/cron 三路排查到 root，含 GTFOBins 速查 |
 
 每份的结构固定：
 
@@ -75,7 +78,7 @@ Linux / macOS：
 
 ```
 sec-skills/
-├── playbooks/            5 份操作手册
+├── playbooks/            8 份操作手册
 │   └── <name>/SKILL.md
 ├── skills/               79 份参考手册
 │   └── <name>/SKILL.md
